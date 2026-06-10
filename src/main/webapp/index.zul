@@ -32,6 +32,7 @@
 					</listitem>
 				</template>
 			</listbox>
+            <button label="Pindah ke Pengajuan Kredit" href="pengajuan-credit.zul"/>
 		</vlayout>
 	</window>
 </zk>
