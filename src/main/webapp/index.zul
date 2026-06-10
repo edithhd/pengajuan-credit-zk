@@ -15,7 +15,7 @@
 					<listheader hflex="min" />
 					<listheader />
 				</listhead>
-				<template name="model">
+				<template name="com.fif.model">
 					<listitem>
 						<listcell>
 							<button label="delete" onClick="@command('deleteLog', log=each)" />

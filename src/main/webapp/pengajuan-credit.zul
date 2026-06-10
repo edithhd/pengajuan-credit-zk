@@ -1,40 +1,30 @@
 <?page title="Data Pengajuan Kredit" contentType="text/html;charset=UTF-8"?>
-
 <zk>
-
     <window width="100%"
             border="none"
-            viewModel="@id('vm') @init('model.PengajuanKreditViewModel')">
+            viewModel="@id('vm') @init('com.fif.model.PengajuanKreditViewModel')">
 
-        <vlayout width="100%" spacing="15px"
-                 style="padding:20px;">
+        <vlayout width="100%" spacing="15px" style="padding:20px;">
 
-            <!-- Judul -->
-            <label value="Data Pengajuan Kredit"
-                   style="font-size:20px;font-weight:bold;" />
+            <label value="Data Pengajuan Kredit" style="font-size:20px;font-weight:bold;" />
 
-            <!-- Search Bar -->
             <hlayout>
                 <textbox width="300px"
                          placeholder="Cari nama customer..."
                          value="@bind(vm.keyword)" />
 
-                <button label="Cari"
-                        onClick="@command('search')" />
-
-                <button label="+ Tambah Pengajuan"
-                        onClick="@command('addNew')" />
+                <button label="Cari" onClick="@command('search')" />
+                <button label="+ Tambah Pengajuan" onClick="@command('addNew')" />
             </hlayout>
 
-            <!-- Tabel -->
             <grid width="100%"
                   mold="paging"
                   pageSize="10"
                   emptyMessage="Data tidak ditemukan"
-                    model="@load(vm.daftarPengajuan)">
+                  model="@load(vm.daftarPengajuan)">
 
                 <columns>
-                    <column label="No." width="60px"/>
+                    <column label="Id." width="60px"/>
                     <column label="Nama Lengkap" width="220px"/>
                     <column label="No. Telepon" width="150px"/>
                     <column label="Penghasilan Bulanan (Rp)" width="250px"/>
@@ -45,39 +35,20 @@
                 </columns>
 
                 <rows>
-                    <template name="model"
-                              var="daftarPengajuan"
-                              status="status">
-
+                    <template name="model" var="item">
                         <row>
-
-                            <!-- nomor urut -->
-                            <label value="@load(daftarPengajuan.no)" />
-
-                            <label value="@load(daftarPengajuan.namaLengkap)" />
-
-                            <label value="@load(daftarPengajuan.noTelepon)" />
-
-                            <label value="@load(daftarPengajuan.penghasilanBulanan)" />
-
-                            <label value="@load(daftarPengajuan.totalCicilan)" />
-
-                            <label value="@load(daftarPengajuan.plafonDiajukan)" />
-
-                            <label value="@load(daftarPengajuan.tujuan)" />
-
-                            <label value="@load(daftarPengajuan.riwayat)" />
-
+                            <label value="@load(item.id)" />
+                            <label value="@load(item.namaLengkap)" />
+                            <label value="@load(item.noTelepon)" />
+                            <label value="@load(item.penghasilanBulanan)" />
+                            <label value="@load(item.totalCicilan)" />
+                            <label value="@load(item.plafonDiajukan)" />
+                            <label value="@load(item.tujuan)" />
+                            <label value="@load(item.riwayat)" />
                         </row>
-
                     </template>
                 </rows>
-
-
             </grid>
-
         </vlayout>
-
     </window>
-
 </zk>

@@ -1,4 +1,4 @@
-package model;
+package com.fif.model;
 
 import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.Parameter;
@@ -17,7 +17,7 @@ public class PengajuanKredit {
             parameters = @Parameter(name = "prefix", value = "prod"),
             strategy = "com.fif.util.MyGenerator")
     @Column(name = "id")
-    private Integer id;
+    private String id;
     @Column(name = "namaLengkap", unique = true)
     private String namaLengkap;
     @Column(name = "noTelepon", unique = true)
@@ -37,7 +37,7 @@ public class PengajuanKredit {
     }
 
     public PengajuanKredit(
-            Integer no,
+            String id,
             String namaLengkap,
             String noTelepon,
             BigDecimal penghasilanBulanan,
@@ -46,7 +46,7 @@ public class PengajuanKredit {
             String tujuan,
             String riwayat) {
 
-        this.id = no;
+        this.id = id;
         this.namaLengkap = namaLengkap;
         this.noTelepon = noTelepon;
         this.penghasilanBulanan = penghasilanBulanan;
@@ -56,12 +56,12 @@ public class PengajuanKredit {
         this.riwayat = riwayat;
     }
 
-    public Integer getNo() {
+    public String getId() {
         return id;
     }
 
-    public void setNo(Integer no) {
-        this.id = no;
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getNamaLengkap() {

@@ -1,68 +1,45 @@
 <?page title="Formulir Pengajuan Kredit" contentType="text/html;charset=UTF-8"?>
-
 <zk>
-
-    <div style="
-    width:100%;
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;">
+    <div style="width:100%; height:100vh; display:flex; justify-content:center; align-items:center;">
 
         <window width="100%" height="100%" border="none" style="background:#F5F7FF;padding:30px;"
-                viewModel="@id('vm') @init('model.PengajuanKreditViewModel')">
-            <div
-                style="
-                max-width:700px;
-                margin: auto;
-                background:white;
-                border-radius:24px;
-                padding:30px;
-                box-shadow:0 10px 30px rgba(0, 0, 0, 0.08);">
+                viewModel="@id('vm') @init('com.fif.model.PengajuanKreditViewModel')">
+            <div style="max-width:700px; margin: auto; background:white; border-radius:24px; padding:30px; box-shadow:0 10px 30px rgba(0, 0, 0, 0.08);">
                 <vlayout width="100%">
-                <label id="tvFormTitle"
-                       value="Formulir Pengajuan Kredit"
-                       style="font-size:20px;font-weight:bold;" />
+                    <label id="tvFormTitle" value="Formulir Pengajuan Kredit" style="font-size:20px;font-weight:bold;" />
 
-                <label id="tvName" value="Nama Lengkap"/>
-                <textbox value="@bind(vm.pengajuanKredit.namaLengkap)" width="100%" />
+                    <label id="tvName" value="Nama Lengkap"/>
+                    <textbox value="@bind(vm.pengajuanKredit.namaLengkap)" width="100%" />
 
-                <label id="tvPhone" value="No. Telepon" />
-                <textbox value="@bind(vm.pengajuanKredit.noTelepon)" width="100%" />
+                    <label id="tvPhone" value="No. Telepon" />
+                    <textbox value="@bind(vm.pengajuanKredit.noTelepon)" width="100%" />
 
-                <label id="tvIncome" value="Penghasilan" />
-                <textbox value="@bind(vm.pengajuanKredit.penghasilanBulanan)" width="100%" />
+                    <label id="tvIncome" value="Penghasilan" />
+                    <decimalbox value="@bind(vm.pengajuanKredit.penghasilanBulanan)" width="100%" format="#,##0" />
 
-                <label id="tvTotalCicilan" value="Total Cicilan" />
-                <textbox value="@bind(vm.pengajuanKredit.totalCicilan)" width="100%" />
+                    <label id="tvTotalCicilan" value="Total Cicilan" />
+                    <decimalbox value="@bind(vm.pengajuanKredit.totalCicilan)" width="100%" format="#,##0" />
 
-                <label id="tvPlafon" value="Plafon yang Diajukan" />
-                <textbox value="@bind(vm.pengajuanKredit.plafonDiajukan)" width="100%" />
+                    <label id="tvPlafon" value="Plafon yang Diajukan" />
+                    <decimalbox value="@bind(vm.pengajuanKredit.plafonDiajukan)" width="100%" format="#,##0" />
 
-                <label id="tvTujuan" value="Tujuan" />
-                <combobox value="@bind(vm.pengajuanKredit.tujuan)" width="100%">
-                    <comboitem label="Konsumtif" />
-                    <comboitem label="Modal Usaha" />
-                    <comboitem label="Pendidikan" />
-                    <comboitem label="Renovasi Rumah" />
-                </combobox>
+                    <label id="tvTujuan" value="Tujuan" />
+                    <combobox value="@bind(vm.pengajuanKredit.tujuan)" width="100%" readonly="true">
+                        <comboitem label="Konsumtif" />
+                        <comboitem label="Modal Usaha" />
+                        <comboitem label="Pendidikan" />
+                        <comboitem label="Renovasi Rumah" />
+                    </combobox>
 
-                <label id="tvRiwayat" value="Riwayat"/>
-                <combobox value="@bind(vm.pengajuanKredit.riwayat)" width="100%">
-                    <comboitem label="Lancar" />
-                    <comboitem label="Pernah Menunggak" />
-                    <comboitem label="Tidak Ada Riwayat" />
-                </combobox>
+                    <label id="tvRiwayat" value="Riwayat"/>
+                    <combobox value="@bind(vm.pengajuanKredit.riwayat)" width="100%" readonly="true">
+                        <comboitem label="Lancar" />
+                        <comboitem label="Pernah Menunggak" />
+                        <comboitem label="Tidak Ada Riwayat" />
+                    </combobox>
 
-                <button onClick="@command('save')"
-                        label="Next"
-                        width="100%"
-                        style="margin-top:20px;"/>
-
-                <button label="Back"
-                        width="100%"
-                        style="margin-top:10px;"
-                        onClick="@command('back')" />
+                    <button onClick="@command('save')" label="Next" width="100%" style="margin-top:20px;"/>
+                    <button label="Back" width="100%" style="margin-top:10px;" onClick="@command('back')" />
                 </vlayout>
             </div>
         </window>

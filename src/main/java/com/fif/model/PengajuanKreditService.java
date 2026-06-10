@@ -1,4 +1,4 @@
-package model;
+package com.fif.model;
 
 import java.util.List;
 
